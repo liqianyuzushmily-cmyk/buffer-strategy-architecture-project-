@@ -1,0 +1,15 @@
+{
+  "case": "alone",
+  "seed": 2,
+  "cap": 9,
+  "trace_sha256": "fb5c27d51f578125fb4aa1fbe606c61fd1062d7f16591ff80f2e22c4902ad79b",
+  "packets": 39883,
+  "packet_latency_mean": 35.11511170172755,
+  "packet_latency_p95": 52,
+  "packet_latency_p99": 62,
+  "source_wait_mean": 1.3632374695985758,
+  "network_latency_mean": 33.751874232128976,
+  "received_flits_per_node_cycle": 0.1495690625,
+  "background_packets": 39883,
+  "background_mean": 35.11511170172755
+}

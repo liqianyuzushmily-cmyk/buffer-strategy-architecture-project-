@@ -1,0 +1,4 @@
+/Users/qianli/Desktop/booksim2-master/result/architecture_project/.venv_analysis/bin/python /Users/qianli/Documents/Codex/2026-10-07/14/output/NocProj_merged/scripts/mixed_cli.py --policy fixed --ton 128 --duty 0.5 --hotspot-sources 0 3 12 15 --hotspot-dest 5 --hot-rate 0.15 --bg-rate 0.2 --warmup 20000 --measure 200000 --seeds 1 --output /Users/qianli/Documents/Codex/2026-10-07/14/work/merge_noc/validation/mixed_v2
+REPLAY COMPLETE: 44125 packets materialized and all flits retired; cycles=220027
+REPLAY COMPLETE: 55135 packets materialized and all flits retired; cycles=220088
+COMPLETE: /Users/qianli/Documents/Codex/2026-10-07/14/work/merge_noc/validation/mixed_v2 {"policy": "fixed", "cap": null, "n_seeds": 1, "bg_slowdown_frac_mean": 0.10423385596598456}

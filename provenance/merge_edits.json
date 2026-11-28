@@ -1,0 +1,123 @@
+[
+  {
+    "path": "scripts/v1/cli_core.py",
+    "reason": "Locate shared simulator/config from either original or moved script location",
+    "before_sha256": "05f9b83921d511faf5c11c4526caa19e4af78fbffde7e038cffa7d9e957aa4f2",
+    "after_sha256": "d884834fc95a2a2da0776103cf1d3edfd76d8cb23c1b180c759a0a8c1de64445",
+    "diff": "--- original/scripts/v1/cli_core.py\n+++ scripts/v1/cli_core.py\n@@ -1,8 +1,8 @@\n import csv,gzip,hashlib,json,math,os,random,re,shutil,statistics,subprocess,sys\n from pathlib import Path\n from collections import Counter,defaultdict\n-project=Path(__file__).resolve().parent.parent\n-root=project/\"results/reruns\"\n+project=next(p for p in Path(__file__).resolve().parents if (p/\"src/project_replay.hpp\").is_file())\n+root=project/\"results/reruns/v1\"\n exe=project/\"src/booksim\"\n smoke=project/\"configs\"\n def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()\n"
+  },
+  {
+    "path": "scripts/v1/replay_saved.py",
+    "reason": "Protect historical results",
+    "before_sha256": "84a0772826e52c92c7fea8abc1c0029cbdfdc9a7eaf6d7ccd23d2509bec853b6",
+    "after_sha256": "ac521e1d95e689d0973facacc6d65474475538cc1116491d31b792316de6f740",
+    "diff": "--- original/scripts/v1/replay_saved.py\n+++ scripts/v1/replay_saved.py\n@@ -16,6 +16,9 @@\n p.add_argument(\"--measure\", type=int, default=200000)\n p.add_argument(\"--segment\", type=int, default=50000)\n a = p.parse_args()\n+a.output = a.output.resolve()\n+if a.output.is_relative_to(core.project / \"results/v1\") or a.output.is_relative_to(core.project / \"results/v2\"):\n+    p.error(\"Historical results are read-only; choose results/reruns\")\n if a.output.exists():\n     p.error(\"Output already exists; choose a new directory\")\n if a.warmup < 0 or a.measure <= 0 or a.segment <= 0 or any(v % 1000 for v in (a.warmup,a.measure,a.segment)) or a.measure % a.segment:\n"
+  },
+  {
+    "path": "scripts/v1/baseline_cli.py",
+    "reason": "Protect historical results",
+    "before_sha256": "542a954be93096e9f13a4dfc4cf2d7b7f11efe5b9ce3c5312d5c7e6449860ef7",
+    "after_sha256": "cbea30f308c75170dc94e729e5b6bd7d5d85c72f5e55f5d5fa694bea63d6b1c8",
+    "diff": "--- original/scripts/v1/baseline_cli.py\n+++ scripts/v1/baseline_cli.py\n@@ -30,6 +30,9 @@\n p.add_argument('--plot-only',action='store_true')\n p.add_argument('--dry-run',action='store_true',help='Validate and display plan without writing files or simulating')\n a=p.parse_args()\n+a.output=a.output.resolve()\n+if any(a.output.is_relative_to(core.project / \"results\" / v) for v in (\"v1\",\"v2\")):\n+ p.error(\"Historical results are read-only; choose results/reruns\")\n allowed={'vc_allocator':str,'sw_allocator':str,'alloc_iters':int,'routing_delay':int,'vc_alloc_delay':int,'st_prepare_delay':int,'st_final_delay':int,'credit_delay':int,'wait_for_tail_credit':int,'vc_busy_when_full':int,'vc_prioritize_empty':int,'vc_priority_donation':int,'vc_shuffle_requests':int}\n if a.list_overrides:\n  print('\\n'.join(sorted(allowed)));raise SystemExit\n"
+  },
+  {
+    "path": "scripts/baseline_cli.py",
+    "reason": "Route new runs separately and protect both archived result collections",
+    "before_sha256": "fa122018ed9c77c890433d36868bc1f55d798c89ce06e63318b1112c446b05d0",
+    "after_sha256": "8dd86686fc62df904dc5f17b7f4ba8141064f5228df5d8733ebd72c14a56aed2",
+    "diff": "--- original/scripts/baseline_cli.py\n+++ scripts/baseline_cli.py\n@@ -27,8 +27,8 @@\n p.add_argument('--list-overrides',action='store_true')\n p.add_argument('--simulator',type=Path,default=core.exe)\n p.add_argument('--config',type=Path,default=core.smoke/'smoke.cfg',help='Scalar BookSim base config; managed replay settings override its values')\n-p.add_argument('--output',type=Path,default=ROOT/'results/baseline_fixed/baseline_curve_cli')\n-p.add_argument('--reuse-050',type=Path,default=ROOT/'results/baseline_fixed/bernoulli_uniform_5seeds_load050',help='Auto-reuse only if current experiment exactly matches the validated 0.50 point')\n+p.add_argument('--output',type=Path,default=ROOT/'results/reruns/v2/baseline_curve')\n+p.add_argument('--reuse-050',type=Path,default=ROOT/'results/v1/baseline_fixed/bernoulli_uniform_5seeds_load050',help='Auto-reuse only if current experiment exactly matches the validated 0.50 point')\n p.add_argument('--no-reuse',action='store_true')\n p.add_argument('--confidence',type=float,default=.95)\n p.add_argument('--no-compress',action='store_true')\n@@ -36,6 +36,9 @@\n p.add_argument('--plot-only',action='store_true')\n p.add_argument('--dry-run',action='store_true',help='Validate and display plan without writing files or simulating')\n a=p.parse_args()\n+a.output=a.output.resolve()\n+if any(a.output.is_relative_to(ROOT / \"results\" / v) for v in (\"v1\",\"v2\")):\n+ p.error(\"Historical results are read-only; choose results/reruns\")\n allowed={'vc_allocator':str,'sw_allocator':str,'alloc_iters':int,'routing_delay':int,'vc_alloc_delay':int,'st_prepare_delay':int,'st_final_delay':int,'credit_delay':int,'wait_for_tail_credit':int,'vc_busy_when_full':int,'vc_prioritize_empty':int,'vc_priority_donation':int,'vc_shuffle_requests':int}\n if a.list_overrides:\n  print('\\n'.join(sorted(allowed)));raise SystemExit\n"
+  },
+  {
+    "path": "scripts/mixed_cli.py",
+    "reason": "Protect archived results and prevent mixed reruns silently rewriting design/trace files",
+    "before_sha256": "46026dd6c0ee247d9c74a1d9de5d3e4034907452cb5bf285d6d01cb62109675b",
+    "after_sha256": "d94cf795676a4759e296e5739c9905ecaeada37cd1a156b076becd8301dae384",
+    "diff": "--- original/scripts/mixed_cli.py\n+++ scripts/mixed_cli.py\n@@ -93,6 +93,10 @@\n     a = p.parse_args()\n \n     a.output = a.output.resolve()\n+    if any(a.output.is_relative_to(core.root / \"results\" / v) for v in (\"v1\",\"v2\")):\n+        p.error(\"Historical results are read-only; choose results/reruns\")\n+    if a.output.exists() and any(a.output.iterdir()):\n+        p.error(\"Output is not empty; choose a new directory\")\n     a.simulator = a.simulator.resolve()\n     a.config = a.config.resolve()\n     assert (a.policy == \"capped\" and a.cap) or (a.policy != \"capped\" and not a.cap), \\\n"
+  },
+  {
+    "path": "scripts/run_mixed_strength.sh",
+    "reason": "Portable Python selection, separate new output directories, configurable parallelism; mixed runner propagates failures",
+    "before_sha256": "3301c8d4608410b963dea466e963b49eb9d61ae898270ca2e4ce0fa2f36cdca8",
+    "after_sha256": "80fe4e9cdcd9aa2ad74a6f712c46bd3359887a8a54345158f7b0414ac948160a",
+    "diff": "--- original/scripts/run_mixed_strength.sh\n+++ scripts/run_mixed_strength.sh\n@@ -3,8 +3,10 @@\n set -uo pipefail\n ROOT=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\" && pwd)\"\n cd \"$ROOT\"\n-PY=\"$ROOT/.venv-wsl/bin/python\"\n-OUT=\"$ROOT/results/mixed_strength\"\n+PY=\"${NOC_PYTHON:-$ROOT/.venv/bin/python}\"\n+if [ ! -x \"$PY\" ]; then PY=\"$(command -v python3)\"; fi\n+RUN_BASE=\"${NOC_RUN_ROOT:-$ROOT/results/reruns/v2/$(date +%Y%m%d_%H%M%S)_$$}\"\n+OUT=\"$RUN_BASE/mixed_strength\"\n mkdir -p \"$OUT\"\n exec > >(tee \"$OUT/batch.log\") 2>&1\n export PY OUT\n"
+  },
+  {
+    "path": "scripts/run_hotspot_sweep_parallel.sh",
+    "reason": "Portable Python selection, separate new output directories, configurable parallelism; mixed runner propagates failures",
+    "before_sha256": "b7a4043f3e327bd431bc44bbd7fbabc21de82c662025f398e432cbefdcc2be6b",
+    "after_sha256": "d70ef4bf1f49a3806affcf4a1fee510612251f967bcc436200dd6f3c1188f3a8",
+    "diff": "--- original/scripts/run_hotspot_sweep_parallel.sh\n+++ scripts/run_hotspot_sweep_parallel.sh\n@@ -3,8 +3,10 @@\n set -uo pipefail\n ROOT=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\" && pwd)\"\n cd \"$ROOT\"\n-PY=\"$ROOT/.venv-wsl/bin/python\"\n-OUT=\"$ROOT/results/hotspot_cap\"\n+PY=\"${NOC_PYTHON:-$ROOT/.venv/bin/python}\"\n+if [ ! -x \"$PY\" ]; then PY=\"$(command -v python3)\"; fi\n+RUN_BASE=\"${NOC_RUN_ROOT:-$ROOT/results/reruns/v2/$(date +%Y%m%d_%H%M%S)_$$}\"\n+OUT=\"$RUN_BASE/hotspot_cap\"\n mkdir -p \"$OUT\"\n exec > >(tee \"$OUT/parallel_batch.log\") 2>&1\n export PY OUT\n@@ -35,6 +37,6 @@\n       for c in 9 10 11 12; do echo \"$load $ton capped $c\"; done\n     done\n   done\n-} | xargs -P 12 -n 4 bash -c 'run_one \"$@\"' _\n+} | xargs -P \"${NOC_JOBS:-2}\" -n 4 bash -c 'run_one \"$@\"' _\n rc=$?\n if [ \"$rc\" -eq 0 ]; then echo \"ALL HOTSPOT DONE $(date '+%H:%M:%S')\"; else echo \"ALL HOTSPOT FAILED rc=$rc $(date '+%H:%M:%S')\"; exit 1; fi\n"
+  },
+  {
+    "path": "scripts/validate_generators.sh",
+    "reason": "Portable Python selection, separate new output directories, configurable parallelism; mixed runner propagates failures",
+    "before_sha256": "fc94ac1ee51a552e8af7b6251b48833e89ff275b0576529b20fa8aac0f933bcc",
+    "after_sha256": "a936834480b653605c4fad869ae6836273c3296f49018f125742b5dbaf3298f1",
+    "diff": "--- original/scripts/validate_generators.sh\n+++ scripts/validate_generators.sh\n@@ -4,8 +4,10 @@\n set -Eeuo pipefail\n ROOT=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\" && pwd)\"\n cd \"$ROOT\"\n-PY=\"$ROOT/.venv-wsl/bin/python\"\n-RUN=\"$ROOT/results_validate_traffic\"\n+PY=\"${NOC_PYTHON:-$ROOT/.venv/bin/python}\"\n+if [ ! -x \"$PY\" ]; then PY=\"$(command -v python3)\"; fi\n+RUN_BASE=\"${NOC_RUN_ROOT:-$ROOT/results/reruns/v2/$(date +%Y%m%d_%H%M%S)_$$}\"\n+RUN=\"$RUN_BASE/generator_validation\"\n mkdir -p \"$RUN\"\n exec > >(tee \"$RUN/validate.log\") 2>&1\n \n"
+  },
+  {
+    "path": "scripts/run_mixed_sweep.sh",
+    "reason": "Portable Python selection, separate new output directories, configurable parallelism; mixed runner propagates failures",
+    "before_sha256": "6d6a7c292241e7287efccb0b4008a947f488b7a26ed1c93a418c3a207fbf54ac",
+    "after_sha256": "1d056a3d9c0e2ad780eb64961134b7f286c87b210d8a62ea39ea4213cf8a6533",
+    "diff": "--- original/scripts/run_mixed_sweep.sh\n+++ scripts/run_mixed_sweep.sh\n@@ -1,11 +1,13 @@\n #!/usr/bin/env bash\n # Batch 4: mixed interference (background-alone vs mixed) at the review design point.\n # Runs INSIDE WSL. Outputs under xianqing/results/mixed_interference.\n-set -uo pipefail\n+set -euo pipefail\n ROOT=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\" && pwd)\"\n cd \"$ROOT\"\n-PY=\"$ROOT/.venv-wsl/bin/python\"\n-OUT=\"$ROOT/results/mixed_interference\"\n+PY=\"${NOC_PYTHON:-$ROOT/.venv/bin/python}\"\n+if [ ! -x \"$PY\" ]; then PY=\"$(command -v python3)\"; fi\n+RUN_BASE=\"${NOC_RUN_ROOT:-$ROOT/results/reruns/v2/$(date +%Y%m%d_%H%M%S)_$$}\"\n+OUT=\"$RUN_BASE/mixed_interference\"\n mkdir -p \"$OUT\"\n exec > >(tee \"$OUT/batch.log\") 2>&1\n \n@@ -18,6 +20,7 @@\n     echo \"===== DONE $label $(date '+%H:%M:%S') =====\"\n   else\n     echo \"===== FAILED $label $(date '+%H:%M:%S') =====\"\n+    return 1\n   fi\n }\n \n"
+  },
+  {
+    "path": "scripts/run_bursty_sweep_parallel.sh",
+    "reason": "Portable Python selection, separate new output directories, configurable parallelism; mixed runner propagates failures",
+    "before_sha256": "39615f6e73d4756728d78cb5848b544c2ef60f7643734e6cfa4f371f2cdb87f8",
+    "after_sha256": "55b8cb674dba23e04317f0c351ac5a4fa2c084ffb59b3aa0ca15e0220ed91977",
+    "diff": "--- original/scripts/run_bursty_sweep_parallel.sh\n+++ scripts/run_bursty_sweep_parallel.sh\n@@ -3,8 +3,10 @@\n set -uo pipefail\n ROOT=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\" && pwd)\"\n cd \"$ROOT\"\n-PY=\"$ROOT/.venv-wsl/bin/python\"\n-OUT=\"$ROOT/results/bursty_uniform_cap\"\n+PY=\"${NOC_PYTHON:-$ROOT/.venv/bin/python}\"\n+if [ ! -x \"$PY\" ]; then PY=\"$(command -v python3)\"; fi\n+RUN_BASE=\"${NOC_RUN_ROOT:-$ROOT/results/reruns/v2/$(date +%Y%m%d_%H%M%S)_$$}\"\n+OUT=\"$RUN_BASE/bursty_uniform_cap\"\n mkdir -p \"$OUT\"\n exec > >(tee \"$OUT/parallel_batch.log\") 2>&1\n export PY OUT\n@@ -31,6 +33,6 @@\n     echo \"$ton shared -\"\n     for c in 8 9 10 11 12 32; do echo \"$ton capped $c\"; done\n   done\n-} | xargs -P 8 -n 3 bash -c 'run_one \"$@\"' _\n+} | xargs -P \"${NOC_JOBS:-2}\" -n 3 bash -c 'run_one \"$@\"' _\n rc=$?\n if [ \"$rc\" -eq 0 ]; then echo \"ALL BURSTY DONE $(date '+%H:%M:%S')\"; else echo \"ALL BURSTY FAILED rc=$rc $(date '+%H:%M:%S')\"; exit 1; fi\n"
+  },
+  {
+    "path": "scripts/run_extended_window.sh",
+    "reason": "Portable Python selection, separate new output directories, configurable parallelism; mixed runner propagates failures",
+    "before_sha256": "d6485bd11d88a099bf19447bf0f6d5e50dc8cb0a0d1c26d604b472a6421c79ce",
+    "after_sha256": "f33d11a617afb9b36ea2c3d5ab018e97ea664835b157015a23ce5c22affc32e9",
+    "diff": "--- original/scripts/run_extended_window.sh\n+++ scripts/run_extended_window.sh\n@@ -4,8 +4,10 @@\n set -uo pipefail\n ROOT=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\" && pwd)\"\n cd \"$ROOT\"\n-PY=\"$ROOT/.venv-wsl/bin/python\"\n-OUT=\"$ROOT/results/extended_window\"\n+PY=\"${NOC_PYTHON:-$ROOT/.venv/bin/python}\"\n+if [ ! -x \"$PY\" ]; then PY=\"$(command -v python3)\"; fi\n+RUN_BASE=\"${NOC_RUN_ROOT:-$ROOT/results/reruns/v2/$(date +%Y%m%d_%H%M%S)_$$}\"\n+OUT=\"$RUN_BASE/extended_window\"\n mkdir -p \"$OUT\"\n exec > >(tee \"$OUT/batch.log\") 2>&1\n export PY OUT\n"
+  },
+  {
+    "path": "scripts/run_cap_sweep_parallel.sh",
+    "reason": "Portable Python selection, separate new output directories, configurable parallelism; mixed runner propagates failures",
+    "before_sha256": "3209bf66db306c1e5f7acd57f6a1f1640f4ee5399467ea1a1b2440f7acdcd427",
+    "after_sha256": "7ab9013e564cafd08b3a62e373fc997eb9594ff208cd96185d69c7996274901b",
+    "diff": "--- original/scripts/run_cap_sweep_parallel.sh\n+++ scripts/run_cap_sweep_parallel.sh\n@@ -4,8 +4,10 @@\n set -uo pipefail\n ROOT=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\" && pwd)\"\n cd \"$ROOT\"\n-PY=\"$ROOT/.venv-wsl/bin/python\"\n-OUT=\"$ROOT/results/cap_sweep_uniform\"\n+PY=\"${NOC_PYTHON:-$ROOT/.venv/bin/python}\"\n+if [ ! -x \"$PY\" ]; then PY=\"$(command -v python3)\"; fi\n+RUN_BASE=\"${NOC_RUN_ROOT:-$ROOT/results/reruns/v2/$(date +%Y%m%d_%H%M%S)_$$}\"\n+OUT=\"$RUN_BASE/cap_sweep_uniform\"\n mkdir -p \"$OUT\"\n exec > >(tee \"$OUT/parallel_batch.log\") 2>&1\n export PY OUT\n@@ -20,6 +22,6 @@\n     || { echo \"===== FAILED cap_${c} $(date '+%H:%M:%S') =====\"; return 1; }\n }\n export -f run_cap\n-printf '%s\\n' 8 9 10 11 12 16 24 32 | xargs -P 8 -I{} bash -c 'run_cap \"$1\"' _ {}\n+printf '%s\\n' 8 9 10 11 12 16 24 32 | xargs -P \"${NOC_JOBS:-2}\" -I{} bash -c 'run_cap \"$1\"' _ {}\n rc=$?\n if [ \"$rc\" -eq 0 ]; then echo \"ALL CAPS DONE $(date '+%H:%M:%S')\"; else echo \"ALL CAPS FAILED rc=$rc $(date '+%H:%M:%S')\"; exit 1; fi\n"
+  },
+  {
+    "path": "scripts/restore_raw.py",
+    "reason": "Restore relocated v1 raw logs using original source-root layout",
+    "before_sha256": "c07da21b37119e275352de4f23b18e41902e6d4b95605141bb183b1c942d8233",
+    "after_sha256": "2dfcadd790b6b5dc4cbe7d6edd270a8fc002047f2ed2cb7aaf5c85af741fff43",
+    "diff": "--- original/scripts/restore_raw.py\n+++ scripts/restore_raw.py\n@@ -25,7 +25,7 @@\n if args.copy:\n     for row in selected:\n         rel = Path(row[\"path\"])\n-        source = args.source_root / Path(*rel.parts[1:]) if args.source_root else Path(row[\"source\"])\n+        source = args.source_root / Path(*rel.parts[2:]) if args.source_root else Path(row[\"source\"])\n         target = ROOT / rel\n         if target.exists():\n             if digest(target) != row[\"sha256\"]:\n"
+  },
+  {
+    "path": "scripts/validate_traffic_gen.py",
+    "reason": "Validate against an included historical trace; fail rather than silently skip absent reference",
+    "diff": "--- before/scripts/validate_traffic_gen.py\n+++ scripts/validate_traffic_gen.py\n@@ -8,7 +8,7 @@\n import traffic_gen as tg\n \n ROOT = Path(__file__).resolve().parent.parent\n-OUT = ROOT / \"results_validate_traffic\" / \"gen\"\n+OUT = ROOT / \"results/reruns/validation_generators/gen\"\n OUT.mkdir(parents=True, exist_ok=True)\n NODES = 16\n L = 12\n@@ -25,14 +25,13 @@\n \n \n # 1. Bernoulli backward-compatibility: byte-identical to the verified smoke trace.\n-smoke = ROOT / \"results_setup_S6DmQzjv\" / \"fixed\" / \"load_0p1\" / \"traffic_seed1.csv.gz\"\n+smoke = ROOT / \"results/v1/baseline_fixed/baseline_curve_cli/load_0p05/traffic_seed1.csv.gz\"\n if smoke.is_file():\n     ref_bytes = gzip.decompress(smoke.read_bytes())\n else:\n-    ref_bytes = None\n-    print(\"WARN: smoke reference trace missing; skipping bernoulli byte-compare\")\n+    raise FileNotFoundError(\"Bundled reference trace missing; cannot validate Bernoulli compatibility\")\n b = OUT / \"bernoulli.csv\"\n-tg.generate(\"bernoulli\", b, nodes=NODES, load=0.1, packet_size=L, warmup=2000, measure=10000, seed=1)\n+tg.generate(\"bernoulli\", b, nodes=NODES, load=0.05, packet_size=L, warmup=20000, measure=200000, seed=1)\n if ref_bytes is not None:\n     assert b.read_bytes() == ref_bytes, \"bernoulli generator differs from verified smoke trace\"\n     print(\"bernoulli byte-identical to smoke reference: OK\")\n"
+  },
+  {
+    "path": "scripts/check_fixes.py",
+    "reason": "Keep validation outputs outside archived results",
+    "diff": "--- before/scripts/check_fixes.py\n+++ scripts/check_fixes.py\n@@ -3,7 +3,8 @@\n import traffic_gen as tg\n from mixed_cli import filter_trace\n \n-OUT = \"results/_fixcheck\"\n+from pathlib import Path\n+OUT = str(Path(__file__).resolve().parent.parent / \"results/reruns/fixcheck\")\n os.makedirs(OUT, exist_ok=True)\n \n # hotspot: total fraction should be ~0.20, no self-traffic.\n"
+  },
+  {
+    "path": "scripts/mixed_analysis.py",
+    "reason": "Read archived v2 tables; recompute analysis into a separate folder",
+    "diff": "--- before/scripts/mixed_analysis.py\n+++ scripts/mixed_analysis.py\n@@ -1,13 +1,14 @@\n #!/usr/bin/env python\n \"\"\"Aggregate mixed interference results into a combined summary + paired CI vs shared.\"\"\"\n+import argparse\n import csv\n import math\n import statistics\n from pathlib import Path\n \n ROOT = Path(__file__).resolve().parent.parent\n-BASE = ROOT / \"results\" / \"mixed_interference\"\n-OUT = BASE / \"_analysis\"\n+BASE = ROOT / \"results/v2/mixed_interference\"\n+OUT = ROOT / \"results/reruns/mixed_analysis\"\n \n \n def read_csv(p):\n@@ -36,6 +37,14 @@\n \n \n def main():\n+    global BASE, OUT\n+    parser = argparse.ArgumentParser()\n+    parser.add_argument(\"--base\", type=Path, default=BASE)\n+    parser.add_argument(\"--out\", type=Path, default=OUT)\n+    args = parser.parse_args()\n+    BASE, OUT = args.base.resolve(), args.out.resolve()\n+    if any(OUT.is_relative_to(ROOT / \"results\" / v) for v in (\"v1\", \"v2\")):\n+        parser.error(\"Choose an output outside archived results\")\n     OUT.mkdir(parents=True, exist_ok=True)\n     policies = {}\n     for d in sorted(BASE.iterdir()):\n"
+  },
+  {
+    "path": "scripts/mixed_tail.py",
+    "reason": "Explicit paths and a clear missing-raw-data error; preserve historical tail tables",
+    "diff": "--- before/scripts/mixed_tail.py\n+++ scripts/mixed_tail.py\n@@ -6,13 +6,15 @@\n the mean-slowdown convention in mixed_cli.py). Also produces a paired tail\n slowdown vs fixed with a 95% t-CI, and saves the per-seed values.\n \"\"\"\n+import argparse\n import csv\n import math\n import statistics\n from pathlib import Path\n \n ROOT = Path(__file__).resolve().parent.parent\n-BASE = ROOT / \"results\" / \"mixed_interference\"\n+BASE = ROOT / \"results/v2/mixed_interference\"\n+OUT = ROOT / \"results/reruns/mixed_tail\"\n HS = {0, 3, 12, 15}\n LO, HI = 20000, 220000\n \n@@ -47,6 +49,17 @@\n \n \n def main():\n+    global BASE, OUT\n+    parser = argparse.ArgumentParser()\n+    parser.add_argument(\"--base\", type=Path, default=BASE, help=\"Run tree containing uncompressed packets.csv\")\n+    parser.add_argument(\"--out\", type=Path, default=OUT)\n+    args = parser.parse_args()\n+    BASE, OUT = args.base.resolve(), args.out.resolve()\n+    if any(OUT.is_relative_to(ROOT / \"results\" / v) for v in (\"v1\", \"v2\")):\n+        parser.error(\"Choose an output outside archived results\")\n+    if not list(BASE.glob(\"*/seed*/alone/packets.csv\")):\n+        parser.error(\"Raw packets.csv are absent; restore original v2 logs or rerun mixed experiments first\")\n+    OUT.mkdir(parents=True, exist_ok=True)\n     policies = [d.name for d in sorted(BASE.iterdir())\n                 if d.is_dir() and (d / \"per_seed.csv\").is_file()]\n     per_policy = {}\n@@ -88,7 +101,7 @@\n             r = {\"policy\": policy}\n             r.update(s)\n             per_seed_rows.append(r)\n-    write_csv(BASE / \"_analysis\" / \"grouped_tail_per_seed.csv\", per_seed_rows, per_seed_keys)\n+    write_csv(OUT / \"grouped_tail_per_seed.csv\", per_seed_rows, per_seed_keys)\n \n     # aggregated (mean of per-seed slowdowns)\n     agg_keys = [\"policy\", \"alone_bg_p95\", \"alone_bg_p99\", \"mixed_bg_p95\", \"mixed_bg_p99\",\n@@ -107,7 +120,7 @@\n             row[k + \"_ci_low\"] = m - h if h is not None else \"\"\n             row[k + \"_ci_high\"] = m + h if h is not None else \"\"\n         agg_rows.append(row)\n-    write_csv(BASE / \"_analysis\" / \"grouped_tail.csv\", agg_rows, agg_keys)\n+    write_csv(OUT / \"grouped_tail.csv\", agg_rows, agg_keys)\n \n     # paired vs fixed (per-seed difference + CI)\n     fixed = per_policy[\"fixed\"]\n@@ -120,9 +133,9 @@\n             m, h = t_ci(diffs)\n             paired_rows.append({\"policy\": policy, \"metric\": name, \"n_seeds\": len(diffs),\n                                 \"diff_mean\": m, \"ci_low\": m - h, \"ci_high\": m + h})\n-    write_csv(BASE / \"_analysis\" / \"paired_tail_vs_fixed.csv\", paired_rows,\n+    write_csv(OUT / \"paired_tail_vs_fixed.csv\", paired_rows,\n               [\"policy\", \"metric\", \"n_seeds\", \"diff_mean\", \"ci_low\", \"ci_high\"])\n-    print(\"grouped tail + paired CI ->\", BASE / \"_analysis\")\n+    print(\"grouped tail + paired CI ->\", OUT)\n \n \n if __name__ == \"__main__\":\n"
+  },
+  {
+    "path": "scripts/analyze_occupancy.py",
+    "reason": "Accept full raw-result location; identify missing per-run occupancy rather than invent it",
+    "diff": "--- before/scripts/analyze_occupancy.py\n+++ scripts/analyze_occupancy.py\n@@ -5,13 +5,14 @@\n averages port-level and per-VC occupancy over the 5 seeds, and reports which\n routers/ports/VCs carry the congestion and how fixed vs shared differ.\n \"\"\"\n+import argparse\n import json\n import statistics\n from pathlib import Path\n from collections import defaultdict\n \n ROOT = Path(__file__).resolve().parent.parent\n-BASE = ROOT / \"results\" / \"hotspot_cap\"\n+BASE = ROOT / \"results/v2/hotspot_cap\"\n \n \n def load_occ(pol_ld, sub_ld, ton, policy):\n@@ -65,4 +66,12 @@\n \n \n if __name__ == \"__main__\":\n-    main()\n+    parser = argparse.ArgumentParser()\n+    parser.add_argument(\"--base\", type=Path, default=BASE)\n+    parser.add_argument(\"--load\", type=float, default=0.30)\n+    parser.add_argument(\"--ton\", type=int, default=128)\n+    args = parser.parse_args()\n+    BASE = args.base.resolve()\n+    if not list(BASE.glob(\"*/load_*/seed*/occupancy_summary.json\")):\n+        parser.error(\"Per-run occupancy_summary.json absent from v2 ZIP; supply the full run tree\")\n+    main(args.load, args.ton)\n"
+  },
+  {
+    "path": "scripts/plot_cli.py",
+    "reason": "Label ON/OFF and hotspot plots according to plan rather than always Bernoulli",
+    "diff": "--- \n+++ \n@@ -21,7 +21,9 @@\n  for suffix in ('png','pdf'):fig.savefig(figdir/f'{name}.{suffix}',bbox_inches='tight',facecolor='white')\n  plt.close(fig)\n fig,axs=plt.subplots(2,2,figsize=(11.5,8.5))\n-title=f\"{plan['policy']} buffer; {plan['overrides']['k']}-ary {plan['overrides']['n']}D {plan['overrides']['topology']}; uniform Bernoulli\"\n+traffic_label={\"bernoulli\":\"uniform Bernoulli\",\"onoff\":\"uniform ON/OFF\",\"hotspot\":\"hotspot ON/OFF\"}[plan.get(\"traffic\",\"bernoulli\")]\n+if plan.get(\"traffic\") in (\"onoff\",\"hotspot\"): traffic_label += f\"; mean ON={plan['ton']}\"\n+title=f\"{plan['policy']} buffer; {plan['overrides']['k']}-ary {plan['overrides']['n']}D {plan['overrides']['topology']}; {traffic_label}\"\n ci=f\"{count} seeds; {confidence:.0%} Student-t confidence intervals\" if count>1 else 'One seed; no confidence intervals'\n fig.suptitle(title+'\\n'+ci,fontsize=13)\n curve(axs[0,0],'packet_latency_mean','Mean','#1764ab');style(axs[0,0],'Latency (cycles)','Mean total packet latency')\n"
+  }
+]

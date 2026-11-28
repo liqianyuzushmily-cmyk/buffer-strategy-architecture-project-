@@ -1,0 +1,2 @@
+target_load,seed,review_flags,segment_mean_latency,unfinished_boundaries
+0.6,1,last_segment_latency_over_120pct_first,"[334.0894880103694, 491.4903376249659, 481.8423915768363, 521.5398254160588]","[289, 216, 338, 441, 452]"

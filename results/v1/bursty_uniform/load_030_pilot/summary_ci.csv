@@ -1,0 +1,9 @@
+policy,mean_on,metric,seeds,mean,ci95_low,ci95_high
+fixed,128,packet_latency_mean,1,50.51452615713119,,
+fixed,128,packet_latency_p99,1,119,,
+fixed,128,source_wait_mean,1,8.788255981912956,,
+fixed,128,received_flits_per_node_cycle,1,0.2986234375,,
+shared,128,packet_latency_mean,1,49.675438045594426,,
+shared,128,packet_latency_p99,1,115,,
+shared,128,source_wait_mean,1,7.04222822332475,,
+shared,128,received_flits_per_node_cycle,1,0.298621875,,

@@ -1,0 +1,13 @@
+{
+  "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "dependencies": {
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "matplotlib": "3.9.4"
+  },
+  "original_Mac_binary_sha256": "d429fb89bdc418ba56a156d3fb68ad77c10961c6fc0ccc00c477974a70ae7c8b",
+  "rebuilt_Mac_binary_sha256": "5bb415a06c791aaa8687ea492d2918d73233e75a74f8a01469bf58a62afd707e",
+  "build_exit_code": 0,
+  "build_command": "make -C <validation build copy of src> -j2"
+}

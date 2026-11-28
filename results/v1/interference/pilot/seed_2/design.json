@@ -1,0 +1,22 @@
+{
+  "output": "/Users/qianli/Desktop/booksim2-master/result/architecture_project/interference/pilot/seed_2",
+  "seed": 2,
+  "warmup": 20000,
+  "measure": 200000,
+  "segment": 50000,
+  "mean_on": 128,
+  "bg_rate": 0.2,
+  "hot_rate": 0.15,
+  "hotspot_sources": [
+    0,
+    3,
+    12,
+    15
+  ],
+  "hotspot_destination": 5,
+  "duty": 0.5,
+  "packet_flits": 12,
+  "background_packets": 43766,
+  "background_sha256": "fba6d17abf546f47a767bc8c5fa3223c868116ed3a094434a2db71b9152170ed",
+  "hotspot_packets": 10970
+}

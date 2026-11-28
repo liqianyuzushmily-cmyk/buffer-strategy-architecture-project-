@@ -1,0 +1,18 @@
+{
+  "input_sha256": {
+    "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/baseline_curve_cli/per_seed.csv": "a6d6160cfc09608b29fb0af2154160404a2f05c10e3fb4c2e38cb3368abc4c6e",
+    "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/baseline_curve_cli/plan.json": "afba69a35c6ace8fece1251b031a62a8520c1f67a91b529d7394f03024b55db4",
+    "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/high_load_probe_seed1/summary.csv": "9559c3b284858eb22daac52e5b64ade6808d94ab9786a2e7054708c27e0b1640",
+    "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/high_load_probe_seed1/subwindows.csv": "4a8a23e9557fdd54e372496613d9ba61a4198d1469435e660ebd7075a56ca9a8",
+    "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/high_load_probe_seed1/plan.json": "705b330d4feda76e4e6f925e77dd0d4725f139e6a75f0ded7ca5f1ad75f480f7"
+  },
+  "notes": [
+    "No new simulation.",
+    "Baseline: 5 seeds with 200000 measurement cycles each; probe: single seed with 50000 measurement cycles.",
+    "95% Student-t CI only for multi-seed baseline.",
+    "Backlog growth normalized by nodes and measurement cycles for comparison.",
+    "Missing latency/CI values for probe are intentionally blank, not zero.",
+    "No precise saturation threshold estimated.",
+    "Baseline latency plot remains in baseline_curve_cli/figures/baseline_performance.png."
+  ]
+}

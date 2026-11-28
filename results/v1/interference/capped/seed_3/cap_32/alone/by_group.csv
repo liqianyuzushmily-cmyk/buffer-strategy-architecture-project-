@@ -1,0 +1,2 @@
+seed,policy,case,group,packets,mean_latency,p95,p99,source_wait,network_latency
+3,cap_32,alone,background,39722,35.09050400281959,52,63,1.3809475857207594,33.70955641709884

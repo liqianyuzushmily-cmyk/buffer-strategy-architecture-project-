@@ -1,0 +1,4 @@
+Original binary: d429fb89bdc418ba56a156d3fb68ad77c10961c6fc0ccc00c477974a70ae7c8b
+Current binary:  d429fb89bdc418ba56a156d3fb68ad77c10961c6fc0ccc00c477974a70ae7c8b
+REPLAY COMPLETE: 14405 packets materialized and all flits retired; cycles=220045
+Replay and window analysis complete: /Users/qianli/Documents/Codex/2026-10-07/14/work/merge_noc/validation/replay_v1

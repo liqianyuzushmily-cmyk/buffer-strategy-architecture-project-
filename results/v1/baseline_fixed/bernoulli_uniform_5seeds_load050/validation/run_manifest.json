@@ -1,0 +1,31 @@
+{
+  "command": [
+    "/Users/qianli/Desktop/booksim2-master/result/architecture_project/simulator/src/booksim",
+    "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/bernoulli_uniform_5seeds_load050/validation/config.cfg",
+    "seed=1",
+    "buffer_policy=private",
+    "buf_size=32",
+    "num_vcs=4",
+    "vc_buf_size=8",
+    "sw_alloc_delay=1",
+    "speculative=0",
+    "hold_switch_for_packet=0",
+    "input_speedup=1",
+    "output_speedup=1",
+    "internal_speedup=1.0",
+    "output_buffer_size=-1"
+  ],
+  "project_environment": {
+    "PROJECT_REPLAY_MAP": "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/bernoulli_uniform_5seeds_load050/validation/map.csv",
+    "PROJECT_PACKET_TRACE": "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/bernoulli_uniform_5seeds_load050/validation/packets.csv",
+    "PROJECT_GENERATION_TRACE": "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/bernoulli_uniform_5seeds_load050/validation/generated.csv",
+    "PROJECT_OCCUPANCY_TRACE": "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/bernoulli_uniform_5seeds_load050/validation/occupancy.csv",
+    "PROJECT_FLIT_AGGREGATE": "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/bernoulli_uniform_5seeds_load050/validation/flits.csv",
+    "PROJECT_ALLOCATION_AGGREGATE": "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/bernoulli_uniform_5seeds_load050/validation/allocations.csv",
+    "PROJECT_REPLAY_TRACE": "/Users/qianli/Desktop/booksim2-master/result/architecture_project/traffic/uniform_bernoulli_load050_seed1.csv",
+    "PROJECT_REPLAY_LIMIT": "2000000"
+  },
+  "binary_sha256": "d429fb89bdc418ba56a156d3fb68ad77c10961c6fc0ccc00c477974a70ae7c8b",
+  "trace_sha256": "b7f7032c230b75eb5a7928c5f1e829a8d7191c4637979cb97dacc82f2a9cce3a",
+  "config_sha256": "57fd1ad38d512e0053344a8ea80c70448afadca24e8906d9991645f591e0c033"
+}

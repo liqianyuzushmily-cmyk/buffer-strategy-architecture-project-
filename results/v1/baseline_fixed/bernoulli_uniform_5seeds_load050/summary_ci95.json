@@ -1,0 +1,42 @@
+{
+  "packet_latency_mean": {
+    "mean_across_seeds": 63.069394972277635,
+    "ci95_low": 62.26474532215839,
+    "ci95_high": 63.87404462239688
+  },
+  "packet_latency_p95": {
+    "mean_across_seeds": 117.6,
+    "ci95_low": 114.74147480921661,
+    "ci95_high": 120.45852519078338
+  },
+  "packet_latency_p99": {
+    "mean_across_seeds": 163,
+    "ci95_low": 157.44710979,
+    "ci95_high": 168.55289021
+  },
+  "source_wait_mean": {
+    "mean_across_seeds": 10.37178218255623,
+    "ci95_low": 9.830324352699499,
+    "ci95_high": 10.91324001241296
+  },
+  "network_latency_mean": {
+    "mean_across_seeds": 52.697612789721404,
+    "ci95_low": 52.428656789058394,
+    "ci95_high": 52.966568790384414
+  },
+  "offered_flits_per_node_cycle": {
+    "mean_across_seeds": 0.5000355,
+    "ci95_low": 0.49872311994566165,
+    "ci95_high": 0.5013478800543383
+  },
+  "received_flits_per_node_cycle": {
+    "mean_across_seeds": 0.500033875,
+    "ci95_low": 0.4986606956964533,
+    "ci95_high": 0.5014070543035466
+  },
+  "mean_port_occupancy": {
+    "mean_across_seeds": 1.9971253,
+    "ci95_low": 1.9715652379903899,
+    "ci95_high": 2.0226853620096104
+  }
+}

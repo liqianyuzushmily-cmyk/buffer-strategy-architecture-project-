@@ -1,0 +1,52 @@
+BEGIN Configuration File: smoke.cfg
+topology = mesh;
+k = 4;
+n = 2;
+router = iq;
+routing_function = dim_order;
+
+num_vcs = 4;
+buffer_policy = private;
+vc_buf_size = 8;
+buf_size = 32;
+wait_for_tail_credit = 1;
+
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 1;
+
+routing_delay = 1;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_prepare_delay = 0;
+st_final_delay = 1;
+credit_delay = 2;
+speculative = 0;
+input_speedup = 1;
+output_speedup = 1;
+
+traffic = uniform;
+injection_process = bernoulli;
+packet_size = 12;
+injection_rate_uses_flits = 1;
+injection_rate = 0.01;
+
+classes = 1;
+sim_type = latency;
+include_queuing = 1;
+warmup_periods = 2;
+sample_period = 1000;
+max_samples = 30;
+latency_thres = 1000.0;
+sim_count = 1;
+seed = 1;
+
+pair_stats = 1;
+stats_out = smoke_stats.m;
+
+END Configuration File: smoke.cfg
+OVERRIDE Parameter: buffer_policy=private
+OVERRIDE Parameter: buf_size=32
+REPLAY COMPLETE: 7988 packets materialized and all flits retired; cycles=12069
+Diagnostic replay: compute latency from packet CSV; no steady-state throughput reported.
+Total run time 0.262782

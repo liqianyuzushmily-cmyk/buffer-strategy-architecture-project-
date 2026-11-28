@@ -1,0 +1,124 @@
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c batchtrafficmanager.cpp -o batchtrafficmanager.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c booksim_config.cpp -o booksim_config.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c buffer.cpp -o buffer.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c buffer_state.cpp -o buffer_state.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c config_utils.cpp -o config_utils.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c credit.cpp -o credit.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c flit.cpp -o flit.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c flitchannel.cpp -o flitchannel.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c injection.cpp -o injection.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c main.cpp -o main.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c misc_utils.cpp -o misc_utils.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c module.cpp -o module.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c outputset.cpp -o outputset.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c packet_reply_info.cpp -o packet_reply_info.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c random_utils.cpp -o random_utils.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c rng_double_wrapper.cpp -o rng_double_wrapper.o
+In file included from rng_double_wrapper.cpp:29:
+./rng-double.c:34:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+   34 |   register int i,j;
+      |   ^~~~~~~~
+./rng-double.c:34:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+   34 |   register int i,j;
+      |   ^~~~~~~~
+./rng-double.c:59:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+   59 |   register int t,s,j;
+      |   ^~~~~~~~
+./rng-double.c:59:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+   59 |   register int t,s,j;
+      |   ^~~~~~~~
+./rng-double.c:59:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+   59 |   register int t,s,j;
+      |   ^~~~~~~~
+./rng-double.c:103:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  103 |   register int m; double a[2009]; /* a rudimentary test */
+      |   ^~~~~~~~
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c rng_wrapper.cpp -o rng_wrapper.o
+In file included from rng_wrapper.cpp:29:
+./rng.c:35:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+   35 |   register int i,j;
+      |   ^~~~~~~~
+./rng.c:35:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+   35 |   register int i,j;
+      |   ^~~~~~~~
+./rng.c:60:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+   60 |   register int t,j;
+      |   ^~~~~~~~
+6 warning./rng.c:60:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+   60 |   register int t,j;
+      |   ^~~~~~~~
+s generated.
+./rng.c:62:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+   62 |   register long ss=(seed+2)&(MM-2);
+      |   ^~~~~~~~
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c routefunc.cpp -o routefunc.o
+./rng.c:100:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  100 |   register int m; long a[2009]; 
+      |   ^~~~~~~~
+6 warnings generated.
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c stats.cpp -o stats.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c traffic.cpp -o traffic.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c trafficmanager.cpp -o trafficmanager.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c vc.cpp -o vc.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c allocators/allocator.cpp -o allocators/allocator.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c allocators/islip.cpp -o allocators/islip.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c allocators/loa.cpp -o allocators/loa.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c allocators/maxsize.cpp -o allocators/maxsize.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c allocators/pim.cpp -o allocators/pim.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c allocators/selalloc.cpp -o allocators/selalloc.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c allocators/separable.cpp -o allocators/separable.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c allocators/separable_input_first.cpp -o allocators/separable_input_first.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c allocators/separable_output_first.cpp -o allocators/separable_output_first.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c allocators/wavefront.cpp -o allocators/wavefront.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c arbiters/arbiter.cpp -o arbiters/arbiter.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c arbiters/matrix_arb.cpp -o arbiters/matrix_arb.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c arbiters/prio_arb.cpp -o arbiters/prio_arb.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c arbiters/roundrobin_arb.cpp -o arbiters/roundrobin_arb.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c arbiters/tree_arb.cpp -o arbiters/tree_arb.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c networks/anynet.cpp -o networks/anynet.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c networks/cmesh.cpp -o networks/cmesh.o
+networks/anynet.cpp:302:11: warning: variable 'distance' set but not used [-Wunused-but-set-variable]
+  302 |       int distance=0;
+      |           ^
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c networks/dragonfly.cpp -o networks/dragonfly.o
+In file included from networks/dragonfly.cpp:33:
+networks/dragonfly.hpp:36:7: warning: private field '_m' is not used [-Wunused-private-field]
+   36 |   int _m;
+      |       ^
+networks/dragonfly.hpp:38:7: warning: private field '_r' is not used [-Wunused-private-field]
+   38 |   int _r;
+      |       ^
+networks/dragonfly.hpp:41:7: warning: private field '_radix' is not used [-Wunused-private-field]
+   41 |   int _radix;
+      |       ^
+networks/dragonfly.hpp:42:7: warning: private field '_net_size' is not used [-Wunused-private-field]
+   42 |   int _net_size;
+      |       ^
+networks/dragonfly.hpp:43:7: warning: private field '_stageout' is not used [-Wunused-private-field]
+   43 |   int _stageout;
+      |       ^
+networks/dragonfly.hpp:44:7: warning: private field '_numinput' is not used [-Wunused-private-field]
+   44 |   int _numinput;
+      |       ^
+networks/dragonfly.hpp:45:7: warning: private field '_stages' is not used [-Wunused-private-field]
+   45 |   int _stages;
+      |       ^
+1 warning generated.
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c networks/fattree.cpp -o networks/fattree.o
+7 warnings generated.
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c networks/flatfly_onchip.cpp -o networks/flatfly_onchip.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c networks/fly.cpp -o networks/fly.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c networks/kncube.cpp -o networks/kncube.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c networks/network.cpp -o networks/network.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c networks/qtree.cpp -o networks/qtree.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c networks/tree4.cpp -o networks/tree4.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c power/buffer_monitor.cpp -o power/buffer_monitor.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c power/power_module.cpp -o power/power_module.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c power/switch_monitor.cpp -o power/switch_monitor.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c routers/chaos_router.cpp -o routers/chaos_router.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c routers/event_router.cpp -o routers/event_router.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c routers/iq_router.cpp -o routers/iq_router.o
+c++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -MMD -c routers/router.cpp -o routers/router.o
+cc -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -c lex.yy.c -o lex.yy.o
+cc -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower  -O3 -g -c y.tab.c -o y.tab.o
+c++  batchtrafficmanager.o booksim_config.o buffer.o buffer_state.o config_utils.o credit.o flit.o flitchannel.o injection.o main.o misc_utils.o module.o outputset.o packet_reply_info.o random_utils.o rng_double_wrapper.o rng_wrapper.o routefunc.o stats.o traffic.o trafficmanager.o vc.o allocators/allocator.o allocators/islip.o allocators/loa.o allocators/maxsize.o allocators/pim.o allocators/selalloc.o allocators/separable.o allocators/separable_input_first.o allocators/separable_output_first.o allocators/wavefront.o arbiters/arbiter.o arbiters/matrix_arb.o arbiters/prio_arb.o arbiters/roundrobin_arb.o arbiters/tree_arb.o networks/anynet.o networks/cmesh.o networks/dragonfly.o networks/fattree.o networks/flatfly_onchip.o networks/fly.o networks/kncube.o networks/network.o networks/qtree.o networks/tree4.o power/buffer_monitor.o power/power_module.o power/switch_monitor.o routers/chaos_router.o routers/event_router.o routers/iq_router.o routers/router.o lex.yy.o y.tab.o -o booksim

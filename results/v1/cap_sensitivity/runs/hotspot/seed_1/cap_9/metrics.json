@@ -1,0 +1,13 @@
+{
+  "case": "hotspot",
+  "seed": 1,
+  "cap": 9,
+  "trace_sha256": "459667c14b1626c98bb89c698c5ec3c8ac91a30cadc38f1c61368daff962c421",
+  "packets": 66202,
+  "packet_latency_mean": 61.45104377511253,
+  "packet_latency_p95": 144,
+  "packet_latency_p99": 376,
+  "source_wait_mean": 12.357783752756715,
+  "network_latency_mean": 49.09326002235582,
+  "received_flits_per_node_cycle": 0.248320625
+}

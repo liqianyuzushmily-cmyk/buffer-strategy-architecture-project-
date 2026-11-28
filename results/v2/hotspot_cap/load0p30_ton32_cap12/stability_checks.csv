@@ -1,0 +1,6 @@
+target_load,seed,review_flags,segment_mean_latency,unfinished_boundaries
+0.3,1,backlog_increases_each_boundary;last_segment_latency_over_120pct_first,"[1274.3448991696323, 2935.162269517458, 4202.274608057154, 3473.479860592482]","[363, 592, 1280, 1670, 1764]"
+0.3,2,last_segment_latency_over_120pct_first,"[795.0020902801971, 854.3712075242719, 2043.1077128977893, 2806.3103807257585]","[165, 387, 335, 947, 1476]"
+0.3,3,backlog_increases_each_boundary;last_segment_latency_over_120pct_first,"[234.8778053599473, 1033.799730444766, 2055.782562867038, 2355.4319453384164]","[203, 270, 565, 874, 1248]"
+0.3,4,backlog_increases_each_boundary;last_segment_latency_over_120pct_first,"[2197.098563546896, 3173.8379800637554, 4827.9965115707755, 3999.070147893031]","[515, 1139, 1234, 1761, 2094]"
+0.3,5,backlog_increases_each_boundary;last_segment_latency_over_120pct_first;receive_below_98pct_offer,"[1745.5109780439122, 2945.661054319503, 3814.609715994021, 3393.6165980106503]","[35, 926, 1181, 1632, 1684]"

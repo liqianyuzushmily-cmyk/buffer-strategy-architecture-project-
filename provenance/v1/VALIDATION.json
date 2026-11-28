@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-28",
+  "original_files_verified_unchanged": 6278,
+  "portable_core_change": "Only project, result, simulator and config path resolution; exact replacement checked",
+  "python": "3.9.6",
+  "dependencies": {
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "matplotlib": "3.9.4"
+  },
+  "baseline_smoke": {
+    "load": 0.05,
+    "seed": 1,
+    "warmup": 2000,
+    "measurement": 10000,
+    "segment": 5000,
+    "packets": 827,
+    "all_flits_retired": true,
+    "review_flags": 0,
+    "png_pdf_generated": true
+  },
+  "historical_replay": {
+    "run": "results/baseline_fixed/baseline_curve_cli/load_0p05/seed1",
+    "packets": 14405,
+    "all_flits_retired": true,
+    "archived_window_metrics_exact_match": true,
+    "window_count": 5,
+    "additional_current_analysis_field": "verified_idle_tail_cycles=0"
+  },
+  "raw_restore": {
+    "example_included": "results/baseline_fixed/baseline_curve_cli/load_0p05/traffic_seed1.csv.gz",
+    "sha256_verified": true
+  },
+  "limitations": [
+    "Other historical simulations were copied, not rerun.",
+    "Legacy batch scripts retain historical absolute paths.",
+    "Source compilation on another machine was not tested."
+  ],
+  "raw_index_files": 5279,
+  "raw_index_bytes": 7292537209
+}

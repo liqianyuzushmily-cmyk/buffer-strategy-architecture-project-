@@ -1,0 +1,11 @@
+{
+  "checks": 4748,
+  "passed": 4748,
+  "mismatches": [],
+  "skipped": [],
+  "scope": "Summary arithmetic from supplied per-seed data; not raw-data simulation validation",
+  "tolerance": {
+    "relative": 1e-09,
+    "absolute": 1e-09
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "purpose": "short replay validation, not formal baseline",
+  "nodes": 16,
+  "traffic": "uniform excluding self",
+  "injection_process": "Bernoulli packet arrivals per source per cycle",
+  "packet_flits": 12,
+  "target_flits_per_node_per_cycle": 0.5,
+  "packet_probability_per_cycle": 0.041666666666666664,
+  "seed": 1,
+  "generation_start_cycle_inclusive": 0,
+  "generation_end_cycle_exclusive": 12000,
+  "packets": 7988,
+  "packets_per_source": [
+    493,
+    524,
+    446,
+    531,
+    495,
+    515,
+    487,
+    462,
+    498,
+    520,
+    475,
+    531,
+    525,
+    528,
+    480,
+    478
+  ],
+  "realized_flits_per_node_per_cycle": 0.49925,
+  "sha256": "b7f7032c230b75eb5a7928c5f1e829a8d7191c4637979cb97dacc82f2a9cce3a"
+}

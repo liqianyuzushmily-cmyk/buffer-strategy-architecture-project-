@@ -1,0 +1,362 @@
+[
+  {
+    "policy": "fixed",
+    "load": 0.55,
+    "seed": 1,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.55,
+    "seed": 2,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.55,
+    "seed": 3,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.55,
+    "seed": 4,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.55,
+    "seed": 5,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.6,
+    "seed": 1,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.6,
+    "seed": 2,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.6,
+    "seed": 3,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.6,
+    "seed": 4,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.6,
+    "seed": 5,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.625,
+    "seed": 1,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.625,
+    "seed": 2,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.625,
+    "seed": 3,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.625,
+    "seed": 4,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.625,
+    "seed": 5,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.65,
+    "seed": 1,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.65,
+    "seed": 2,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.65,
+    "seed": 3,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.65,
+    "seed": 4,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "fixed",
+    "load": 0.65,
+    "seed": 5,
+    "v1": "results/v1/baseline_fixed/formal_high_load/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/fixed/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.55,
+    "seed": 1,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.55,
+    "seed": 2,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.55,
+    "seed": 3,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.55,
+    "seed": 4,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.55,
+    "seed": 5,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.6,
+    "seed": 1,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.6,
+    "seed": 2,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.6,
+    "seed": 3,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.6,
+    "seed": 4,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.6,
+    "seed": 5,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.625,
+    "seed": 1,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.625,
+    "seed": 2,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.625,
+    "seed": 3,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.625,
+    "seed": 4,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.625,
+    "seed": 5,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.65,
+    "seed": 1,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.65,
+    "seed": 2,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.65,
+    "seed": 3,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.65,
+    "seed": 4,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  },
+  {
+    "policy": "shared",
+    "load": 0.65,
+    "seed": 5,
+    "v1": "results/v1/baseline_shared/bernoulli_uniform_curve/per_seed.csv",
+    "v2": "results/v2/cap_sweep_uniform/shared/per_seed.csv",
+    "matching_fields": 35,
+    "count_as_new_independent_sample": false
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "case": "onoff_v2",
+    "archive": "results/v2/bursty_uniform_cap/ton128_fixed",
+    "seed": 1,
+    "load": 0.6,
+    "fields_compared": 35,
+    "all_numeric_fields_exact": true
+  },
+  {
+    "case": "hotspot_v2",
+    "archive": "results/v2/hotspot_cap/load0p30_ton128_fixed",
+    "seed": 1,
+    "load": 0.3,
+    "fields_compared": 35,
+    "all_numeric_fields_exact": true
+  },
+  {
+    "case": "mixed_v2",
+    "archive": "results/v2/mixed_interference/fixed",
+    "seed": 1,
+    "load": null,
+    "fields_compared": 7,
+    "all_numeric_fields_exact": true
+  },
+  {
+    "case": "cap11_v2",
+    "archive": "results/v2/cap_sweep_uniform/cap_11",
+    "seed": 1,
+    "load": 0.65,
+    "fields_compared": 35,
+    "all_numeric_fields_exact": true
+  },
+  {
+    "case": "replay_v1",
+    "archive": "results/v1/baseline_fixed/baseline_curve_cli/load_0p05/seed1",
+    "seed": 1,
+    "window_count": 5,
+    "all_archived_fields_exact": true,
+    "added_field": "verified_idle_tail_cycles"
+  },
+  {
+    "case": "rebuilt_binary",
+    "archive": "results/v1/baseline_fixed/baseline_curve_cli",
+    "seed": 1,
+    "load": 0.05,
+    "all_archived_numeric_fields_exact": true,
+    "rebuilt_binary_sha256": "5bb415a06c791aaa8687ea492d2918d73233e75a74f8a01469bf58a62afd707e"
+  },
+  {
+    "case": "mixed_pairing_and_conservation",
+    "background_events_identical": true,
+    "background_packets": 44125,
+    "mixed_packets": 55135,
+    "injected_equals_received_equals_trace_flits": true
+  }
+]

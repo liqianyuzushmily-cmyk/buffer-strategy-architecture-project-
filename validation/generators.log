@@ -1,0 +1,8 @@
+bernoulli byte-identical to smoke reference: OK
+onoff packets=174953 achieved_load=0.59643 (target 0.60)
+hotspot packets=177202 to_node5=35245 fraction=0.19890 (expect ~0.20) self_traffic=0
+_geometric mean=128.33 (target 128)
+ON fraction=0.5007 (target 0.50)
+mixed packets=55135 hotspot_src=11010 bg_src=44125
+background filtering consistency: OK
+ALL GENERATOR CHECKS PASSED

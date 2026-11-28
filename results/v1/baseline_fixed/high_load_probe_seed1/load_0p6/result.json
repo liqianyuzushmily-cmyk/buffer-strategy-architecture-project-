@@ -1,0 +1,21 @@
+{
+  "target_load": 0.6,
+  "seed": 1,
+  "exit_code": 255,
+  "simulation_status": "completed",
+  "cycles_executed": 70355,
+  "start": 20000,
+  "end": 70000,
+  "offered": 0.602145,
+  "injected": 0.60256625,
+  "received": 0.6026975,
+  "unfinished_start": 133,
+  "unfinished_end": 97,
+  "unfinished_growth": -36,
+  "inflight_start": 466,
+  "inflight_end": 361,
+  "receive_deficit_fraction": -0.0009175530810683341,
+  "persistent_backlog_growth_last3": false,
+  "screen": "no_clear_overload_in_this_run",
+  "trace_packets": 56129
+}

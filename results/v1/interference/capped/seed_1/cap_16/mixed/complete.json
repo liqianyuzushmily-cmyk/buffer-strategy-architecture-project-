@@ -1,0 +1,52 @@
+{
+  "seed": 1,
+  "case": "mixed",
+  "cap": 16,
+  "trace": "0aebdc49196febb63703a39191419f52b92ab1f52ada67f8bd07497aed9181a8",
+  "hashes": [
+    "d429fb89bdc418ba56a156d3fb68ad77c10961c6fc0ccc00c477974a70ae7c8b",
+    "57fd1ad38d512e0053344a8ea80c70448afadca24e8906d9991645f591e0c033"
+  ],
+  "args": {
+    "topology": "mesh",
+    "k": 4,
+    "n": 2,
+    "router": "iq",
+    "routing_function": "dim_order",
+    "num_vcs": 4,
+    "buf_size": 32,
+    "vc_buf_size": 32,
+    "buffer_policy": "limited",
+    "private_buf_size": 0,
+    "max_held_slots": 16,
+    "packet_size": 12,
+    "classes": 1,
+    "subnets": 1,
+    "sim_count": 1,
+    "sim_type": "latency",
+    "include_queuing": 1,
+    "use_read_write": 0,
+    "measure_stats": 1,
+    "traffic": "uniform",
+    "injection_process": "bernoulli",
+    "injection_rate_uses_flits": 1,
+    "speculative": 0,
+    "hold_switch_for_packet": 0,
+    "sw_alloc_delay": 1,
+    "input_speedup": 1,
+    "output_speedup": 1,
+    "internal_speedup": "1.0",
+    "output_buffer_size": -1,
+    "noq": 0,
+    "injection_rate": "0.18750000000000003"
+  },
+  "start": 20000,
+  "end": 220000,
+  "segment": 50000,
+  "hotspot_sources": [
+    0,
+    3,
+    12,
+    15
+  ]
+}

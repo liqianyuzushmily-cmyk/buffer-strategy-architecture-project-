@@ -1,0 +1,4 @@
+policy,seeds,increase_pct,ci95_low,ci95_high,minus_shared_pp,paired_ci95_low,paired_ci95_high
+fixed,1,11.06898088225934,,,0.8940370076342425,,
+shared,1,10.174943874625097,,,0.0,,
+cap_8,1,11.06898088225934,,,0.8940370076342425,,

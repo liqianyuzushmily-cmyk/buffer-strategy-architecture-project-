@@ -1,0 +1,6 @@
+Scope: formal fixed + uniform Bernoulli, loads 0.05..0.50, five seeds, 20k warmup + 200k measurement. High-load probe excluded.
+Figures 01 latency, 02 components, 03 three actual rates, 04a per-port occupancy, 04b per-VC occupancy, 05 allocation failure causes, 06 seed uncertainty/tail stability.
+Occupancy histograms and every location retained in CSV. Modeled unused mesh boundary ports included.
+Blocking denominator: switch-stage eligible front-flit cycles under 1-cycle switch allocation, no speculation/holding, unit speedups; excludes route and VC-allocation waiting. VC attempt statistics reported separately.
+INTERFERENCE: NOT RUN. No background-alone versus mixed-workload pair, no slowdown data, no interference figure. Ordinary source waiting is not slowdown.
+Full-load formal baseline and policy/bursty/hotspot comparisons remain incomplete.

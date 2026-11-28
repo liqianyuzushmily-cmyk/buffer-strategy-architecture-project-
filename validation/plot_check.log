@@ -1,0 +1,4 @@
+/Users/qianli/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /var/folders/5d/775x3c7d6lz8tgsghtrktwhh0000gn/T/matplotlib-9o5_5g7f because there was an issue with the default path (/Users/qianli/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Matplotlib is building the font cache; this may take a moment.
+Saved PNG/PDF figures: work/merge_noc/validation/onoff_v2/figures

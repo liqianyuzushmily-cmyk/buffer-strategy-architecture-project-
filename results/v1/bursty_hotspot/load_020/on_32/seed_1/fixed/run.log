@@ -1,0 +1,82 @@
+BEGIN Configuration File: /Users/qianli/Desktop/booksim2-master/result/architecture_project/bursty_hotspot/load_020/tmpr54hde9h/fixed/config.cfg
+topology = mesh;
+k = 4;
+n = 2;
+router = iq;
+routing_function = dim_order;
+
+num_vcs = 4;
+buffer_policy = private;
+vc_buf_size = 8;
+buf_size = 32;
+wait_for_tail_credit = 1;
+
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 1;
+
+routing_delay = 1;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_prepare_delay = 0;
+st_final_delay = 1;
+credit_delay = 2;
+speculative = 0;
+input_speedup = 1;
+output_speedup = 1;
+
+traffic = uniform;
+injection_process = bernoulli;
+packet_size = 12;
+injection_rate_uses_flits = 1;
+injection_rate = 0.01;
+
+classes = 1;
+sim_type = latency;
+include_queuing = 1;
+warmup_periods = 2;
+sample_period = 1000;
+max_samples = 30;
+latency_thres = 1000.0;
+sim_count = 1;
+seed = 1;
+
+pair_stats = 1;
+stats_out = smoke_stats.m;
+
+END Configuration File: /Users/qianli/Desktop/booksim2-master/result/architecture_project/bursty_hotspot/load_020/tmpr54hde9h/fixed/config.cfg
+OVERRIDE Parameter: seed=1
+OVERRIDE Parameter: buf_size=32
+OVERRIDE Parameter: buffer_policy=private
+OVERRIDE Parameter: classes=1
+OVERRIDE Parameter: hold_switch_for_packet=0
+OVERRIDE Parameter: include_queuing=1
+OVERRIDE Parameter: injection_process=bernoulli
+OVERRIDE Parameter: injection_rate=0.2
+OVERRIDE Parameter: injection_rate_uses_flits=1
+OVERRIDE Parameter: input_speedup=1
+OVERRIDE Parameter: internal_speedup=1.0
+OVERRIDE Parameter: k=4
+OVERRIDE Parameter: max_held_slots=32
+OVERRIDE Parameter: measure_stats=1
+OVERRIDE Parameter: n=2
+OVERRIDE Parameter: noq=0
+OVERRIDE Parameter: num_vcs=4
+OVERRIDE Parameter: output_buffer_size=-1
+OVERRIDE Parameter: output_speedup=1
+OVERRIDE Parameter: packet_size=12
+OVERRIDE Parameter: private_buf_size=0
+OVERRIDE Parameter: router=iq
+OVERRIDE Parameter: routing_function=dim_order
+OVERRIDE Parameter: sim_count=1
+OVERRIDE Parameter: sim_type=latency
+OVERRIDE Parameter: speculative=0
+OVERRIDE Parameter: subnets=1
+OVERRIDE Parameter: sw_alloc_delay=1
+OVERRIDE Parameter: topology=mesh
+OVERRIDE Parameter: traffic=uniform
+OVERRIDE Parameter: use_read_write=0
+OVERRIDE Parameter: vc_buf_size=8
+REPLAY COMPLETE: 58696 packets materialized and all flits retired; cycles=220039
+Diagnostic replay: compute latency from packet CSV; no steady-state throughput reported.
+Total run time 4.10996

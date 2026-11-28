@@ -1,0 +1,18 @@
+{
+  "policy": "fixed",
+  "cap": null,
+  "ton": 128,
+  "duty": 0.5,
+  "hotspot_sources": [
+    0,
+    3,
+    12,
+    15
+  ],
+  "hotspot_dest": 5,
+  "hot_rate": 0.15,
+  "bg_rate": 0.2,
+  "effective_load": 0.18750000000000003,
+  "warmup": 20000,
+  "measure": 200000
+}

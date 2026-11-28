@@ -1,0 +1,72 @@
+[
+  {
+    "start": 20000,
+    "end": 30000,
+    "offered": 0.89385,
+    "injected": 0.6515875,
+    "received": 0.651625,
+    "unfinished_start": 6633,
+    "unfinished_end": 9870,
+    "unfinished_growth": 3237,
+    "inflight_start": 594,
+    "inflight_end": 588,
+    "target_load": 0.9,
+    "seed": 1
+  },
+  {
+    "start": 30000,
+    "end": 40000,
+    "offered": 0.917025,
+    "injected": 0.649475,
+    "received": 0.64934375,
+    "unfinished_start": 9870,
+    "unfinished_end": 13445,
+    "unfinished_growth": 3575,
+    "inflight_start": 588,
+    "inflight_end": 609,
+    "target_load": 0.9,
+    "seed": 1
+  },
+  {
+    "start": 40000,
+    "end": 50000,
+    "offered": 0.90645,
+    "injected": 0.65250625,
+    "received": 0.6530125,
+    "unfinished_start": 13445,
+    "unfinished_end": 16816,
+    "unfinished_growth": 3371,
+    "inflight_start": 609,
+    "inflight_end": 528,
+    "target_load": 0.9,
+    "seed": 1
+  },
+  {
+    "start": 50000,
+    "end": 60000,
+    "offered": 0.90405,
+    "injected": 0.65514375,
+    "received": 0.65468125,
+    "unfinished_start": 16816,
+    "unfinished_end": 20142,
+    "unfinished_growth": 3326,
+    "inflight_start": 528,
+    "inflight_end": 602,
+    "target_load": 0.9,
+    "seed": 1
+  },
+  {
+    "start": 60000,
+    "end": 70000,
+    "offered": 0.900375,
+    "injected": 0.64536875,
+    "received": 0.64565,
+    "unfinished_start": 20142,
+    "unfinished_end": 23535,
+    "unfinished_growth": 3393,
+    "inflight_start": 602,
+    "inflight_end": 557,
+    "target_load": 0.9,
+    "seed": 1
+  }
+]

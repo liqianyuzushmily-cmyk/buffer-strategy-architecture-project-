@@ -1,0 +1,7 @@
+policy,buffer_state_vcs_checked,sent_slots,returned_credits,outstanding_after_drain
+fixed,384,14400,14400,0
+shared,384,14400,14400,0
+cap_8,384,14400,14400,0
+cap_16,384,14400,14400,0
+cap_24,384,14400,14400,0
+cap_32,384,14400,14400,0

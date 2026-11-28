@@ -1,0 +1,22 @@
+{
+  "purpose": "one-seed longer-window diagnostic, not formal multi-seed baseline",
+  "warmup_cycles": 20000,
+  "measurement_cycles": 20000,
+  "nodes": 16,
+  "seed": 1,
+  "target_flits_per_node_cycle": 0.5,
+  "packets": 26628,
+  "trace_sha256": "ad01b82451558af07b19005df7cbffaf4b00099c19a2224e0d445b100ce391ed",
+  "binary_sha256": "f449f74d5844e1f4a558620552d647f3f4e137623eee8dcf022d25d6e4bdd774",
+  "config_sha256": "57fd1ad38d512e0053344a8ea80c70448afadca24e8906d9991645f591e0c033",
+  "eligibility_definition": "front flit entered switch-allocation stage before credit test; excludes route/VC-allocation waits",
+  "eligibility_assumptions": {
+    "sw_alloc_delay": 1,
+    "speculative": 0,
+    "hold_switch_for_packet": 0,
+    "input_speedup": 1,
+    "output_speedup": 1,
+    "internal_speedup": 1.0,
+    "output_buffer_size": -1
+  }
+}

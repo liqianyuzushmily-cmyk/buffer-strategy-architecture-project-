@@ -1,0 +1,13 @@
+{
+  "case": "uniform",
+  "seed": 4,
+  "cap": 10,
+  "trace_sha256": "99f11be896849115a54506f0b35a0d22949eff96f2a44ca4722738ed6005e27d",
+  "packets": 159999,
+  "packet_latency_mean": 444.3744585903662,
+  "packet_latency_p95": 1556,
+  "packet_latency_p99": 3007,
+  "source_wait_mean": 370.67467296670605,
+  "network_latency_mean": 73.69978562366015,
+  "received_flits_per_node_cycle": 0.599741875
+}

@@ -1,0 +1,24 @@
+{
+  "load": 0.25,
+  "mean_on": [
+    128
+  ],
+  "duty": 0.5,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "warmup": 20000,
+  "measure": 200000,
+  "segment": 50000,
+  "output": "/Users/qianli/Desktop/booksim2-master/result/architecture_project/bursty_uniform/load_025",
+  "plans": {
+    "fixed": "47e6855bb72dfcef9898b959d51dd66ab7a690082183f0c59676a3f5e7720633",
+    "shared": "530fe101230da97c01f8098315e9ee2eb7b241b64f9fb6521140b199fe7b3899"
+  },
+  "generator": "e76813412a7c61794fcdb285c58c654bec1bfb0bb24670d65dcfd8b7ea19a0c9",
+  "analysis": "e06a5afe8f8748db80e5fcc1da6398c84ad551efb740051604e677caabef1fad"
+}

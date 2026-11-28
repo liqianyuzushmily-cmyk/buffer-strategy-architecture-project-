@@ -1,0 +1,6 @@
+{
+  "policy": "fixed",
+  "cap": null,
+  "n_seeds": 1,
+  "bg_slowdown_frac_mean": 0.10423385596598456
+}

@@ -1,0 +1,15 @@
+{
+  "case": "mixed",
+  "seed": 5,
+  "cap": 13,
+  "trace_sha256": "b97dec2812e4ecaa84cd68cf8fd72fe48347a7645b3646c68777910dbad44361",
+  "packets": 49567,
+  "packet_latency_mean": 46.396352411886944,
+  "packet_latency_p95": 104,
+  "packet_latency_p99": 200,
+  "source_wait_mean": 1.5313212419553333,
+  "network_latency_mean": 44.865031169931605,
+  "received_flits_per_node_cycle": 0.18586375,
+  "background_packets": 39862,
+  "background_mean": 37.86410616627364
+}

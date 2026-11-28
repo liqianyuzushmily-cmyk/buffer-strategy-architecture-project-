@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.DS_Store
+src/*.o
+src/*.d
+src/*/*.o
+src/*/*.d
+results/reruns/
+*.csv.gz

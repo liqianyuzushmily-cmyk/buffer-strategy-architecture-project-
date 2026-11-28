@@ -1,0 +1,18 @@
+{
+  "loads": [
+    0.55,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "seed": 1,
+  "warmup": 20000,
+  "measure": 50000,
+  "segment": 10000,
+  "drain_limit": 50000,
+  "timeout": 600,
+  "binary_sha256": "d429fb89bdc418ba56a156d3fb68ad77c10961c6fc0ccc00c477974a70ae7c8b",
+  "config_sha256": "57fd1ad38d512e0053344a8ea80c70448afadca24e8906d9991645f591e0c033"
+}

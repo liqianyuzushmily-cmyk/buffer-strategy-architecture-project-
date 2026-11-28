@@ -1,0 +1,44 @@
+{
+  "command": [
+    "/Users/qianli/Desktop/booksim2-master/result/architecture_project/simulator/src/booksim",
+    "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/high_load_probe_seed1/load_0p8/config.cfg",
+    "seed=1",
+    "injection_rate=0.8",
+    "buffer_policy=private",
+    "buf_size=32",
+    "num_vcs=4",
+    "vc_buf_size=8",
+    "sw_alloc_delay=1",
+    "speculative=0",
+    "hold_switch_for_packet=0",
+    "input_speedup=1",
+    "output_speedup=1",
+    "internal_speedup=1.0",
+    "output_buffer_size=-1"
+  ],
+  "trace_sha256": "90f4e754a254b41015db719edee4546567f532b4eedc29df511010c79557fe15",
+  "project_environment": {
+    "PROJECT_REPLAY_TRACE": "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/high_load_probe_seed1/load_0p8/traffic.csv",
+    "PROJECT_REPLAY_MAP": "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/high_load_probe_seed1/load_0p8/map.csv",
+    "PROJECT_FLIT_AGGREGATE": "/Users/qianli/Desktop/booksim2-master/result/architecture_project/baseline_fixed/high_load_probe_seed1/load_0p8/flits.csv",
+    "PROJECT_REPLAY_LIMIT": "120000"
+  },
+  "plan": {
+    "loads": [
+      0.55,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "seed": 1,
+    "warmup": 20000,
+    "measure": 50000,
+    "segment": 10000,
+    "drain_limit": 50000,
+    "timeout": 600,
+    "binary_sha256": "d429fb89bdc418ba56a156d3fb68ad77c10961c6fc0ccc00c477974a70ae7c8b",
+    "config_sha256": "57fd1ad38d512e0053344a8ea80c70448afadca24e8906d9991645f591e0c033"
+  }
+}

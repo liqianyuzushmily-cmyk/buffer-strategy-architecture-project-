@@ -1,0 +1,6 @@
+{
+  "checks": 1851,
+  "passed": 1851,
+  "mismatches": [],
+  "scope": "Within-version pairing only; does not establish matching traces between versions"
+}
